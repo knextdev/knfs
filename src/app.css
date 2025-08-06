@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+	--font-sans: "-apple-system", "BlinkMacSystemFont", "Inter", "Helvetica", "Arial", sans-serif;
+	--font-display:
+		"Funnel Display", "-apple-system", "BlinkMacSystemFont", "Helvetica", "Arial", sans-serif;
+	--font-mono: "Cascadia Code", "Fira Mono", "Consolas", "Menlo", "Courier", monospace;
+
+	--breakpoint-xs: 20rem;
+}
+
+@layer base {
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+	}
+}
+
+@utility highlight {
+	position: relative;
+
+	&::before {
+		background-color: #fff;
+		content: "";
+		border-radius: inherit;
+		pointer-events: none;
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+
+		opacity: 0;
+		transition: inherit;
+	}
+}
+
+@utility highlight-* {
+	&::before {
+		background-color: --value(--color-*);
+		opacity: calc(--modifier(integer) * 1%);
+		opacity: --modifier(--opacity-*, [percentage]);
+		transition: inherit;
+	}
+}
+
+@custom-variant hover-only {
+	&:hover,
+	&:focus {
+		@media (hover: hover) {
+			&:not(:active) {
+				@slot;
+			}
+		}
+	}
+}
+
+.prose h1 {
+	@apply text-4xl font-bold;
+}
+
+.prose h2 {
+	@apply text-2xl font-bold;
+}
+
+.prose h3 {
+	@apply text-xl font-bold;
+}
+
+.prose ul {
+	@apply list-disc marker:text-xs;
+}
+
+.prose a {
+	@apply text-blue-500 underline decoration-blue-500/25 underline-offset-2 hover:decoration-blue-500/50;
+}

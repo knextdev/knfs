@@ -1,0 +1,30 @@
+---
+title: The Rave Update
+version: "4.0"
+updateType: major
+description: We gave the game a vibrant, noisy refresh.
+date: 2024-07-12
+author: extbyt
+---
+
+Welcome to the Rave Update! We gave the game much needed refresh.
+There were several additions, bug fixes, and performance improvements.
+
+## Class changes
+
+* Added 5 new classes!
+  * Raver
+  * Rockstar
+  * Suppressor
+  * Jeweler
+  * Reveler
+
+## Map changes
+
+* Added 2 new maps!
+  * Windswept Peaks
+  * The Domain
+
+## Other changes
+
+* Added 15 new stickers!
